@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mubarak Adio — Frontend Developer & Email Marketing Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B0F0D;
+    --paper: #FAF9F6;
+    --green: #0B5345;
+    --gold: #F4C95D;
+    --coral: #E8554E;
+    --line: rgba(11,15,13,0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .display { font-family: 'Space Grotesk', sans-serif; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+  }
+  nav .logo span { color: var(--green); }
+  nav .links {
+    display: flex;
+    gap: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  nav .links a {
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  nav .links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 90px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(11,15,13,0.7);
+    max-width: 460px;
+    margin-bottom: 32px;
+  }
+  .hero-ctas { display: flex; gap: 14px; }
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-secondary { border: 1px solid var(--line); color: var(--ink); }
+
+  /* INBOX MOCKUP */
+  .inbox {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(11,15,13,0.18);
+  }
+  .inbox-bar {
+    background: var(--ink);
+    padding: 12px 16px;
+    display: flex;
+    gap: 6px;
+  }
+  .inbox-bar span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+  }
+  .inbox-row {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .inbox-row:last-child { border-bottom: none; }
+  .inbox-avatar {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+  }
+  .inbox-content { flex: 1; min-width: 0; }
+  .inbox-top { display: flex; justify-content: space-between; gap: 10px; }
+  .inbox-sender { font-weight: 600; font-size: 14px; }
+  .inbox-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(11,15,13,0.4); white-space: nowrap; }
+  .inbox-subject { font-size: 13.5px; margin-top: 3px; color: rgba(11,15,13,0.85); }
+  .inbox-preview { font-size: 13px; color: rgba(11,15,13,0.45); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .unread-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+  .section-head {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    margin-bottom: 50px;
+    max-width: 560px;
+  }
+
+  /* CASE STUDIES */
+  .case-studies { padding: 30px 0 100px; }
+  .case {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 50px;
+    align-items: center;
+    padding: 60px 0;
+    border-top: 1px solid var(--line);
+  }
+  .case:first-of-type { border-top: none; }
+  .case.reverse { grid-template-columns: 1.15fr 0.85fr; }
+  .case.reverse .case-text { order: 2; }
+  .case.reverse .case-frame { order: 1; }
+
+  .case-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .case-text h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .case-text p {
+    font-size: 14.5px;
+    color: rgba(11,15,13,0.68);
+    margin-bottom: 18px;
+  }
+  .case-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .case-meta div { font-size: 12px; }
+  .case-meta .k { font-family: 'JetBrains Mono', monospace; color: rgba(11,15,13,0.45); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .case-meta .v { font-weight: 600; }
+
+  /* BROWSER FRAME */
+  .browser-frame {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px -20px rgba(11,15,13,0.2);
+  }
+  .browser-chrome {
+    background: #EFEEE9;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .browser-dots { display: flex; gap: 5px; }
+  .browser-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(11,15,13,0.18); }
+  .browser-url {
+    flex: 1;
+    background: #fff;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(11,15,13,0.5);
+  }
+  .browser-body { aspect-ratio: 4/5; overflow-y: auto; }
+  .browser-body iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 50px 0 40px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .display { font-size: 18px; font-weight: 600; }
+  footer .mono { font-size: 12px; color: rgba(11,15,13,0.45); }
+  .footer-links { display: flex; gap: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .footer-links a { color: var(--ink); text-decoration: none; opacity: 0.65; }
+  .footer-links a:hover { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 50px 0 60px; }
+    .hero h1 { font-size: 38px; }
+    .case, .case.reverse { grid-template-columns: 1fr; }
+    .case.reverse .case-text, .case.reverse .case-frame { order: unset; }
+    nav .links { display: none; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">Adio<span> </span>Mubarak</div>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://linkedin.com/in/buildwithmubarak">LinkedIn ↗</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Open for freelance &amp; full-time</div>
+      <h1>I build interfaces.<br>Then I build the <em>emails</em><br>that bring people back.</h1>
+      <p>Frontend developer and HTML email specialist based in Lagos, Nigeria. HubSpot Email Marketing certified, I design, code, and ship campaigns that render properly everywhere, not just in your test inbox.</p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn btn-primary">View Work</a>
+        <a href="https://linkedin.com/in/buildwithmubarak" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- <div class="inbox">
+      <div class="inbox-bar"><span></span><span></span><span></span></div>
+      <div class="inbox-row">
+        <div class="unread-dot"></div>
+        <div class="inbox-avatar" style="background:#0B5345;">K</div>
+        <div class="inbox-content">
+          <div class="inbox-top">
+            <span class="inbox-sender">Kova</span>
+            <span class="inbox-time mono">09:14</span>
+          </div>
+          <div class="inbox-subject">Welcome to Kova — let's grow your money together 🌱</div>
+          <div class="inbox-preview">Your savings journey starts now...</div>
+        </div>
+      </div>
+      <div class="inbox-row">
+        <div class="unread-dot"></div>
+        <div class="inbox-avatar" style="background:#E8554E;">P</div>
+        <div class="inbox-content">
+          <div class="inbox-top">
+            <span class="inbox-sender">PulseFit</span>
+            <span class="inbox-time mono">Yesterday</span>
+          </div>
+          <div class="inbox-subject">Your 7-day streak is calling 🔥</div>
+          <div class="inbox-preview">Don't break the momentum, here's today's...</div>
+        </div>
+      </div>
+      <div class="inbox-row" style="opacity:0.4;">
+        <div style="width:7px;"></div>
+        <div class="inbox-avatar" style="background:#0B0F0D;">+</div>
+        <div class="inbox-content">
+          <div class="inbox-top">
+            <span class="inbox-sender">Your brand here</span>
+            <span class="inbox-time mono">—</span>
+          </div>
+          <div class="inbox-subject">Let's build your next campaign</div>
+        </div>
+      </div>
+    </div> -->
+  </section>
+
+  <section class="case-studies" id="work">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-head">Basic concept campaigns, built from brief to inbox-ready HTML.</h2>
+
+    <div class="case">
+      <div class="case-text">
+        <span class="case-tag" style="background:rgba(11,83,69,0.1); color:#0B5345;">Fintech · Welcome Email</span>
+        <h3>Kova</h3>
+        <p>A fictional Nigerian savings &amp; investing app. The brief: make the first email feel like a guide, not a receipt, give new users three clear next actions instead of a generic "thanks for signing up."</p>
+        <p>Built table-based for cross-client rendering, with a deep green and gold palette chosen to read as trustworthy but still youthful.</p>
+        <div class="case-meta">
+          <div><div class="k">Type</div><div class="v">Welcome Sequence</div></div>
+          <div><div class="k">Built With</div><div class="v">HTML, Inline CSS</div></div>
+          <div><div class="k">Goal</div><div class="v">Activation</div></div>
+        </div>
+      </div>
+
+      <div class="case-frame">
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">kova-welcome-email.html</div>
+          </div>
+          <div class="browser-body"><iframe src="kova-welcome-email.html"></iframe></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case reverse">
+      <div class="case-text">
+        <span class="case-tag" style="background:rgba(232,85,78,0.1); color:#E8554E;">Fitness · Engagement Email</span>
+        <h3>PulseFit</h3>
+        <p>A fictional fitness brand concept built to test re-engagement copy and layout, the kind of email that needs to create urgency without sounding like spam.</p>
+        <p>Coral and near-black palette for energy and contrast, with a layout built to keep the CTA visible without scrolling on mobile.</p>
+        <div class="case-meta">
+          <div><div class="k">Type</div><div class="v">Re-engagement</div></div>
+          <div><div class="k">Built With</div><div class="v">HTML, Inline CSS</div></div>
+          <div><div class="k">Goal</div><div class="v">Retention</div></div>
+        </div>
+      </div>
+      <div class="case-frame">
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">pulsefit-email.html</div>
+          </div>
+          <div class="browser-body"><iframe src="pulsefit-email.html"></iframe></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-text">
+        <span class="case-tag" style="background:rgba(11,83,69,0.1); color:#0B5345;">E-commerce/Fashion · Abandoned cart email</span>
+        <h3>MAISON & CO</h3>
+        <p>A fictional Nigerian luxury fashion retailer. The brief: create an abandoned-cart email that feels refined and persuasive without relying on aggressive sales tactics. Instead of a generic reminder, the email brings the shopper back to a specific product, reinforces value with trust signals, and adds subtle urgency through limited stock and a time-sensitive discount.</p>
+        <p>Built with a table-based structure for reliable cross-client rendering, featuring an editorial-inspired design with warm ivory backgrounds, deep charcoal typography, and minimalist layouts. The experience blends premium fashion branding with conversion-focused elements, including personalized messaging, product highlights, promotional incentives, cross-sell recommendations, and mobile-responsive optimization.</p>
+        <div class="case-meta">
+          <div><div class="k">Type</div><div class="v">Abandoned Cart Recovery</div></div>
+          <div><div class="k">Built With</div><div class="v">HTML, Inline CSS</div></div>
+          <div><div class="k">Goal</div><div class="v">Conversion</div></div>
+        </div>
+      </div>
+      
+      <div class="case-frame">
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">abandoned-cart-fashion-email.html</div>
+          </div>
+          <div class="browser-body"><iframe src="abandoned-cart-fashion-email.html"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-bottom:90px;">
+    <div class="section-label">About</div>
+    <h2 class="section-head">Frontend developer first. That's what makes the emails different.</h2>
+    <p style="max-width:580px; font-size:15px; color:rgba(11,15,13,0.7); margin-bottom:10px;">
+      Most email marketers design in a builder and hope it renders. I come from frontend development, I write the HTML myself, test it across clients, and fix the broken layout before it ever reaches an inbox. HubSpot Email Marketing certified, currently taking on freelance projects and full-time roles.
+    </p>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="display">Let's work together</div>
+        <div class="mono" style="margin-top:4px;">Lagos, Nigeria · Open to remote</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/codewithmubarak">LinkedIn</a>
+        <a href="mailto:adiomubarakadebukola2026@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
