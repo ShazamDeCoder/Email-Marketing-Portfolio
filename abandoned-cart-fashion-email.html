@@ -11,6 +11,10 @@
 			-webkit-text-size-adjust:100%;
 			-ms-text-size-adjust:100%;
 		}
+		table,td{
+			mso-table-lspace:0pt;
+			mso-table-rspace:0pt;
+		}
 		img{
 			-ms-interpolation-mode:bicubic;
 			border:0;
@@ -112,26 +116,14 @@
 }</style></head>
 <body>
   <!-- Preview text (hidden) -->
-  <div style="display:none; max-height:0; overflow:hidden;">
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
     Your cart is waiting and so is 10% off if you complete your order today.
   </div>
 
-  <table
-  role="presentation"
-  width="600"
-  cellpadding="0"
-  cellspacing="0"
-  class="container"
-  style="width:100%; max-width:600px; background-color:#ffffff; border-radius:8px; overflow:hidden;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f6f3ef;">
     <tr>
       <td align="center" style="padding: 30px 16px;">
-      <table
-  role="presentation"
-  width="600"
-  cellpadding="0"
-  cellspacing="0"
-  class="container"
-  style="width:100%; max-width:600px;">
+        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
 
           <!-- Logo -->
           <tr>
@@ -251,9 +243,6 @@
               <p class="footer-text sans" align="center" style="margin:8px 0 0;">
                 You're receiving this because you left an item in your cart.<br>
                 <a href="#" style="color:#aaaaaa; text-decoration:underline;">Unsubscribe</a> · <a href="#" style="color:#aaaaaa; text-decoration:underline;">Manage preferences</a>
-              </p>
-              <p class="footer-text sans" align="center" style="margin:16px 0 0;">
-                Email design &amp; development by <a href="#" style="color:#7a7a7a; font-weight:700; text-decoration:none;">Adio Mubarak </a>
               </p>
             </td>
           </tr>
